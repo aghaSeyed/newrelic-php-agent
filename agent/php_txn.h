@@ -33,7 +33,7 @@ bool nr_php_txn_is_policy_secure(const char* policy_name,
  *
  * @return An nrobj_t*, caller is responsible for freeing with nro_delete
  */
-nrobj_t* nr_php_txn_get_supported_security_policy_settings();
+nrobj_t* nr_php_txn_get_supported_security_policy_settings(nrtxnopt_t* opts);
 
 /*
  * Purpose : Override the transaction name if PHP-FPM generated an error

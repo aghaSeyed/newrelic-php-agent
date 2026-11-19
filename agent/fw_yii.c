@@ -194,6 +194,7 @@ NR_PHP_WRAPPER_END
  * Enable Yii2 instrumentation.
  */
 void nr_yii2_enable(TSRMLS_D) {
+    printf("yii2");
 #if ZEND_MODULE_API_NO >= ZEND_8_0_X_API_NO \
     && !defined OVERWRITE_ZEND_EXECUTE_DATA
   nr_php_wrap_user_function_before_after_clean(
@@ -224,6 +225,25 @@ void nr_yii2_enable(TSRMLS_D) {
                               nr_yii2_error_handler_wrapper TSRMLS_CC);
   }
 #endif
+
+  if (NRINI(vulnerability_management_package_detection_enabled)) {
+    nr_txn_add_php_package(NRPRG(txn), PHP_PACKAGE_NAME,
+                           PHP_PACKAGE_VERSION_UNKNOWN);
+  }
+
+  nr_txn_suggest_package_supportability_metric(NRPRG(txn), PHP_PACKAGE_NAME,
+                                               PHP_PACKAGE_VERSION_UNKNOWN);
+}
+
+/*
+ * Enable Yii3 instrumentation.
+ */
+void nr_yii3_enable(TSRMLS_D) {
+  printf("YIIIIIIIIII\n");
+
+  //nr_php_wrap_user_function_before_after_clean(
+  //    NR_PSTR("yii\\base\\Action::runWithParams"),
+  //    nr_yii3_, NULL, NULL);
 
   if (NRINI(vulnerability_management_package_detection_enabled)) {
     nr_txn_add_php_package(NRPRG(txn), PHP_PACKAGE_NAME,
